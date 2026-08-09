@@ -316,12 +316,6 @@ do
         vim.cmd 'TSUpdate'
         return
       end
-
-      if name == 'avante.nvim' and (kind == 'install' or kind == 'update') then
-        print 'hello'
-        -- Use `make BUILD_FROM_SOURCE=true` to build from source
-        vim.system({ 'make' }, { cwd = ev.data.path }):wait()
-      end
     end,
   })
 end
@@ -350,6 +344,9 @@ do
   --
   -- We first install it from https://github.com/NMAC427/guess-indent.nvim
   -- and then call its `setup()` function to start it with default settings.
+
+  vim.pack.add { gh 'NMAC427/guess-indent.nvim' }
+  require('guess-indent').setup {}
 
   -- Here is a more advanced configuration example that passes options to `gitsigns.nvim`
   --
@@ -731,10 +728,7 @@ do
             checkThirdParty = false,
             -- NOTE: this is a lot slower and will cause issues when working on your own configuration.
             --  See https://github.com/neovim/nvim-lspconfig/issues/3189
-            library = vim.tbl_extend('force', vim.api.nvim_get_runtime_file('', true), {
-              '${3rd}/luv/library',
-              '${3rd}/busted/library',
-            }),
+            library = vim.api.nvim_get_runtime_file('', true),
           },
         })
       end,
